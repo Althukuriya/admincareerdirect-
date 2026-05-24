@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Jobs Admin Panel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#f3f7fc;
+  color:#0f172a;
+  min-height:100vh;
+}
+
+.layout{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:280px;
+  background:#0f172a;
+  color:white;
+  padding:30px 24px;
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  overflow:auto;
+}
+
+.logo{
+  font-size:30px;
+  font-weight:800;
+  margin-bottom:40px;
+}
+
+.logo span{
+  color:#60a5fa;
+}
+
+.menu{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#cbd5e1;
+  padding:14px 18px;
+  border-radius:14px;
+  transition:.3s;
+  font-weight:600;
+}
+
+.menu a:hover,
+.menu a.active{
+  background:#1e293b;
+  color:white;
+}
+
+/* MAIN */
+
+.main{
+  margin-left:280px;
+  width:calc(100% - 280px);
+  padding:40px;
+}
+
+.topbar{
+  margin-bottom:30px;
+}
+
+.topbar h1{
+  font-size:38px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.topbar p{
+  color:#64748b;
+  font-size:16px;
+}
+
+/* STATS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  margin-bottom:30px;
+}
+
+.stat-card{
+  background:white;
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.stat-card h3{
+  color:#64748b;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.stat-card h2{
+  font-size:34px;
+  font-weight:800;
+}
+
+/* CARD */
+
+.card{
+  background:white;
+  border-radius:28px;
+  padding:35px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* FORM */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.full{
+  grid-column:1/-1;
+}
+
+label{
+  font-size:14px;
+  font-weight:700;
+  color:#334155;
+}
+
+input,
+textarea,
+select{
+  width:100%;
+  border:1px solid #dbe4ee;
+  background:#f8fafc;
+  border-radius:18px;
+  padding:16px;
+  font-size:15px;
+  transition:.25s;
+  font-family:'Inter',sans-serif;
+}
+
+textarea{
+  min-height:140px;
+  resize:vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+  outline:none;
+  border-color:#2563eb;
+  background:white;
+  box-shadow:0 0 0 4px rgba(37,99,235,0.1);
+}
+
+/* BUTTONS */
+
+.btns{
+  display:flex;
+  gap:16px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+
+button{
+  border:none;
+  cursor:pointer;
+  padding:16px 26px;
+  border-radius:18px;
+  font-size:15px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.primary{
+  background:#2563eb;
+  color:white;
+}
+
+.primary:hover{
+  background:#1d4ed8;
+  transform:translateY(-2px);
+}
+
+.secondary{
+  background:#e2e8f0;
+  color:#0f172a;
+}
+
+.secondary:hover{
+  background:#cbd5e1;
+}
+
+/* STATUS */
+
+.status{
+  margin-top:22px;
+  padding:18px;
+  border-radius:18px;
+  display:none;
+  font-weight:600;
+}
+
+.success{
+  background:#dcfce7;
+  color:#166534;
+  display:block;
+}
+
+.error{
+  background:#fee2e2;
+  color:#991b1b;
+  display:block;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+  .stats{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:900px){
+
+  .layout{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    position:relative;
+    width:100%;
+  }
+
+  .main{
+    margin-left:0;
+    width:100%;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .main{
+    padding:20px;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  .topbar h1{
+    font-size:30px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      Job<span>Admin</span>
+    </div>
+
+    <div class="menu">
+      <a href="#" class="active">Dashboard</a>
+      <a href="#">Add Job</a>
+      <a href="#">Manage Jobs</a>
+      <a href="#">Analytics</a>
+      <a href="#">Settings</a>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <main class="main">
+
+    <div class="topbar">
+      <h1>Jobs Admin Panel</h1>
+      <p>Add and manage jobs directly from Google Sheets API backend</p>
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+      <div class="stat-card">
+        <h3>Total Jobs</h3>
+        <h2 id="totalJobs">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <h3>Active Jobs</h3>
+        <h2 id="activeJobs">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <h3>Featured Jobs</h3>
+        <h2 id="featuredJobs">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <h3>Companies</h3>
+        <h2 id="companies">0</h2>
+      </div>
+
+    </div>
+
+    <!-- FORM -->
+
+    <div class="card">
+
+      <form id="jobForm">
+
+        <div class="grid">
+
+          <div class="field">
+            <label>Job ID</label>
+            <input type="text" id="jobId" required>
+          </div>
+
+          <div class="field">
+            <label>Job Title</label>
+            <input type="text" id="jobTitle" required>
+          </div>
+
+          <div class="field">
+            <label>Company Name</label>
+            <input type="text" id="companyName" required>
+          </div>
+
+          <div class="field">
+            <label>Company Logo URL</label>
+            <input type="url" id="logoUrl">
+          </div>
+
+          <div class="field">
+            <label>Location</label>
+            <input type="text" id="location" required>
+          </div>
+
+          <div class="field">
+            <label>Job Type</label>
+
+            <select id="jobType">
+              <option>Full-Time</option>
+              <option>Part-Time</option>
+              <option>Remote</option>
+              <option>Internship</option>
+              <option>Contract</option>
+            </select>
+
+          </div>
+
+          <div class="field">
+            <label>Category</label>
+            <input type="text" id="category">
+          </div>
+
+          <div class="field">
+            <label>Experience Level</label>
+
+            <select id="experience">
+              <option>Entry Level</option>
+              <option>Mid Level</option>
+              <option>Senior Level</option>
+            </select>
+
+          </div>
+
+          <div class="field">
+            <label>Salary Range</label>
+            <input type="text" id="salary">
+          </div>
+
+          <div class="field">
+            <label>Apply URL</label>
+            <input type="url" id="applyUrl">
+          </div>
+
+          <div class="field">
+            <label>Posted Date</label>
+            <input type="date" id="postedDate">
+          </div>
+
+          <div class="field">
+            <label>Application Deadline</label>
+            <input type="date" id="deadline">
+          </div>
+
+          <div class="field">
+            <label>Status</label>
+
+            <select id="status">
+              <option>Active</option>
+              <option>Inactive</option>
+            </select>
+
+          </div>
+
+          <div class="field">
+            <label>Featured</label>
+
+            <select id="featured">
+              <option>TRUE</option>
+              <option>FALSE</option>
+            </select>
+
+          </div>
+
+          <div class="field full">
+            <label>Job Description</label>
+            <textarea id="description"></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Responsibilities (Separate with | )</label>
+            <textarea id="responsibilities"></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Requirements (Separate with | )</label>
+            <textarea id="requirements"></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Skills Required (Separate with commas)</label>
+            <textarea id="skills"></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Benefits (Separate with | )</label>
+            <textarea id="benefits"></textarea>
+          </div>
+
+        </div>
+
+        <div class="btns">
+
+          <button type="submit" class="primary">
+            Save Job
+          </button>
+
+          <button type="reset" class="secondary">
+            Reset Form
+          </button>
+
+        </div>
+
+        <div id="statusMessage" class="status"></div>
+
+      </form>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+
+/*
+========================================
+YOUR APPS SCRIPT URL
+========================================
+*/
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycby6HBn3Ni5piEir0-iBqxMvPnYosJXmxbxG1JeV9DgTyQr4VOxinF_hhJbq5zAUIOgC/exec";
+
+/*
+========================================
+SECRET KEY
+MUST MATCH APPS SCRIPT
+========================================
+*/
+
+const ADMIN_SECRET = "my_super_admin_key";
+
+/*
+========================================
+ELEMENTS
+========================================
+*/
+
+const form =
+document.getElementById("jobForm");
+
+const statusMessage =
+document.getElementById("statusMessage");
+
+const submitButton =
+document.querySelector(".primary");
+
+/*
+========================================
+AUTO DEFAULT VALUES
+========================================
+*/
+
+document.getElementById("postedDate").value =
+new Date().toISOString().split("T")[0];
+
+document.getElementById("jobId").value =
+"JOB-" + Date.now();
+
+/*
+========================================
+LOAD STATS
+========================================
+*/
+
+async function loadStats(){
+
+  try{
+
+    const response =
+    await fetch(
+      SCRIPT_URL + "?action=getStats"
+    );
+
+    const result =
+    await response.json();
+
+    if(result.success){
+
+      document.getElementById(
+        "totalJobs"
+      ).innerText =
+      result.data.totalJobs || 0;
+
+      document.getElementById(
+        "activeJobs"
+      ).innerText =
+      result.data.totalJobs || 0;
+
+      document.getElementById(
+        "companies"
+      ).innerText =
+      result.data.totalCompanies || 0;
+
+    }
+
+    const jobsResponse =
+    await fetch(
+      SCRIPT_URL + "?action=getJobs"
+    );
+
+    const jobsResult =
+    await jobsResponse.json();
+
+    if(jobsResult.success){
+
+      const featuredCount =
+      jobsResult.data.filter(
+        job => job.featured
+      ).length;
+
+      document.getElementById(
+        "featuredJobs"
+      ).innerText =
+      featuredCount;
+
+    }
+
+  } catch(error){
+
+    console.log(error);
+
+  }
+
+}
+
+loadStats();
+
+/*
+========================================
+FORM SUBMIT
+========================================
+*/
+
+form.addEventListener(
+  "submit",
+  async (e) => {
+
+  e.preventDefault();
+
+  submitButton.disabled = true;
+
+  submitButton.innerText =
+  "Saving...";
+
+  statusMessage.className =
+  "status";
+
+  statusMessage.innerText = "";
+
+  const data = {
+
+    secret: ADMIN_SECRET,
+
+    jobId:
+    document.getElementById(
+      "jobId"
+    ).value,
+
+    jobTitle:
+    document.getElementById(
+      "jobTitle"
+    ).value,
+
+    companyName:
+    document.getElementById(
+      "companyName"
+    ).value,
+
+    logoUrl:
+    document.getElementById(
+      "logoUrl"
+    ).value,
+
+    location:
+    document.getElementById(
+      "location"
+    ).value,
+
+    jobType:
+    document.getElementById(
+      "jobType"
+    ).value,
+
+    category:
+    document.getElementById(
+      "category"
+    ).value,
+
+    experience:
+    document.getElementById(
+      "experience"
+    ).value,
+
+    salary:
+    document.getElementById(
+      "salary"
+    ).value,
+
+    description:
+    document.getElementById(
+      "description"
+    ).value,
+
+    responsibilities:
+    document.getElementById(
+      "responsibilities"
+    ).value,
+
+    requirements:
+    document.getElementById(
+      "requirements"
+    ).value,
+
+    skills:
+    document.getElementById(
+      "skills"
+    ).value,
+
+    benefits:
+    document.getElementById(
+      "benefits"
+    ).value,
+
+    applyUrl:
+    document.getElementById(
+      "applyUrl"
+    ).value,
+
+    postedDate:
+    document.getElementById(
+      "postedDate"
+    ).value,
+
+    deadline:
+    document.getElementById(
+      "deadline"
+    ).value,
+
+    status:
+    document.getElementById(
+      "status"
+    ).value,
+
+    featured:
+    document.getElementById(
+      "featured"
+    ).value
+
+  };
+
+  try{
+
+    const response =
+    await fetch(
+      SCRIPT_URL,
+      {
+        method:"POST",
+
+        headers:{
+          "Content-Type":
+          "application/json"
+        },
+
+        body:JSON.stringify(data)
+      }
+    );
+
+    const result =
+    await response.json();
+
+    if(result.success){
+
+      statusMessage.className =
+      "status success";
+
+      statusMessage.innerText =
+      "Job added successfully.";
+
+      form.reset();
+
+      document.getElementById(
+        "postedDate"
+      ).value =
+      new Date()
+      .toISOString()
+      .split("T")[0];
+
+      document.getElementById(
+        "jobId"
+      ).value =
+      "JOB-" + Date.now();
+
+      loadStats();
+
+    } else {
+
+      statusMessage.className =
+      "status error";
+
+      statusMessage.innerText =
+      result.message ||
+      "Failed to add job.";
+
+    }
+
+  } catch(error){
+
+    statusMessage.className =
+    "status error";
+
+    statusMessage.innerText =
+    error.message ||
+    "Network error.";
+
+  }
+
+  submitButton.disabled = false;
+
+  submitButton.innerText =
+  "Save Job";
+
+});
+
+</script>
+
+</body>
+</html>
