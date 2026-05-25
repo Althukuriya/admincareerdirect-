@@ -746,20 +746,25 @@ form.addEventListener(
 
   try{
 
-    const response =
-    await fetch(
-      SCRIPT_URL,
-      {
-        method:"POST",
+    const formData = new FormData();
 
-        headers:{
-          "Content-Type":
-          "application/json"
-        },
+Object.keys(data).forEach(key => {
 
-        body:JSON.stringify(data)
-      }
-    );
+  formData.append(
+    key,
+    data[key]
+  );
+
+});
+
+const response =
+await fetch(
+  SCRIPT_URL,
+  {
+    method:"POST",
+    body: formData
+  }
+);
 
     const result =
     await response.json();
